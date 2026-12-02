@@ -13,7 +13,7 @@
   <version>1.0.0</version>
   <properties>
     <java.version>25</java.version>
-    <jacoco.version>0.8.12</jacoco.version>
+    <jacoco.version>0.8.16</jacoco.version>
     <sonar.projectKey>bank_auth-service</sonar.projectKey>
     <sonar.projectName>auth-service</sonar.projectName>
     <sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
