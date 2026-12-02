@@ -31,6 +31,16 @@ See `DEVOPS-HANDOFF.md` for what the DevOps side needs.
     docker compose up --build
 UI: http://localhost:3000 - API: http://localhost:8000
 
+## Build images with Jenkins
+The root `Jenkinsfile` builds the Java JARs and then builds each application image
+with `docker build` via Jenkins `sh` steps. It also builds the PostgreSQL image
+from `db/Dockerfile`, which includes `db/init.sql`. Images are tagged
+`bank/<image>:<BUILD_NUMBER>`; the pipeline builds them locally on the Jenkins
+agent and does not push them to a registry.
+
+Configure a Linux Jenkins agent with Docker, Bash, Maven, and Java 25 available.
+Redis uses the official `redis:7-alpine` image and is not built from this repository.
+
 ## API (via gateway)
     POST /api/auth/register         {username,password}
     POST /api/auth/login            {username,password} -> {token}

@@ -1,9 +1,12 @@
 # DevOps handoff
 
-## Images (one per service)
+## Images
 `bank/auth-service`, `bank/account-service`, `bank/transaction-service`,
-`bank/notification-service`, `bank/api-gateway`, `bank/frontend`.
-Each service folder has a Dockerfile and `.dockerignore`; the build context is the service folder.
+`bank/notification-service`, `bank/api-gateway`, `bank/frontend`, and
+`bank/postgres`. Application image build contexts are their service folders;
+the PostgreSQL image uses `db/` as its build context. The root `Jenkinsfile`
+builds the Java JARs and all seven images using `sh` and `docker build`, tagged
+with the Jenkins build number. Redis uses the official `redis:7-alpine` image.
 
 ## Build commands per service
 | Service                          | Build + test                          | Notes |
@@ -47,7 +50,7 @@ and `/internal/*` off the public path. `/internal/accounts/**` is for service-to
 ## Open items for DevOps
 - Generate and commit `package-lock.json` for `api-gateway` and `frontend` (run `npm install` once).
   The Dockerfiles use `npm ci` when the lock file exists and fall back to `npm install` otherwise.
-- Create the three Postgres databases (`authdb`, `accountdb`, `transactiondb`) in the managed database.
+- Create the three Postgres databases (`authdb`, `accountdb`, `transactiondb`) in the managed database, or use the repository's PostgreSQL image for local/containerized environments.
 - Provide Redis (managed, e.g. ElastiCache) and the secrets above.
 
 `docker-compose.yml` and `.env` are for local development only and are not part of the deployment.
