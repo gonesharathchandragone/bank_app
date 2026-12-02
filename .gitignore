@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+coverage/
+__pycache__/
+.pytest_cache/
+.coverage
+coverage.xml
+.idea/
+*.iml
+.env

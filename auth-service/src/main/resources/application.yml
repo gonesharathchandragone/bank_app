@@ -1,0 +1,35 @@
+server:
+  port: 8081
+  shutdown: graceful
+  error:
+    include-message: always
+spring:
+  application:
+    name: auth-service
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/authdb}
+    username: ${DB_USER:bank}
+    password: ${DB_PASSWORD:bank}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+jwt:
+  secret: ${JWT_SECRET:change-me-change-me-change-me-1234}
+  expiry-minutes: ${JWT_EXPIRY_MINUTES:60}
